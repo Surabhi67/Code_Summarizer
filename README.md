@@ -1,31 +1,54 @@
-To run,<br />
+# Code Summarizer
 
-python -m venv .venv <br />
+## Overview
+Code Summarizer is a web-based application designed to help developers quickly understand large and complex codebases. It generates structured summaries for GitHub repositories, individual files, and code snippets using Large Language Models (LLMs).
 
-pip install requirements.txt<br />
+## Features
+- Summarize entire GitHub repositories
+- Summarize individual files or code snippets
+- Structured and readable output
+- Handles large codebases using chunking and map-reduce strategy
+- Supports multiple LLMs (LLaMA, Groq APIs)
 
-Create groq API key from https://console.groq.com/keys<br />
+## Tech Stack
+- **Frontend:** React
+- **Backend:** FastAPI
+- **LLM Integration:** LLaMA, Groq APIs
+- **Caching:** Redis (for performance optimization)
 
-Create a .env file with groq_api_key="YOUR_KEY"<br />
+## How It Works
+1. User provides a GitHub repository link, file, or code snippet
+2. The system parses the codebase and breaks it into smaller chunks
+3. Each chunk is processed using an LLM to generate summaries (map step)
+4. Individual summaries are combined into a final structured summary (reduce step)
+5. Results are displayed in the frontend
 
+## Key Concepts
+- **Chunking:** Splitting large code into smaller parts to handle LLM token limits  
+- **Map-Reduce:** Summarizing chunks individually and combining results  
+- **Prompt Engineering:** Ensuring consistent and meaningful summaries  
 
-Run Fast API server using the command:<br />
+## Challenges & Improvements
+- Maintaining consistency across chunk summaries  
+- Optimizing performance for large repositories  
+- Future improvement: Better context sharing between chunks  
 
-uvicorn main:app --reload<br />
+## Contribution
+This project was developed as part of a group project.  
+I primarily worked on:
+- Backend (FastAPI)
+- LLM integration
+- Chunking and map-reduce summarization pipeline
+- Prompt engineering for consistent outputs
 
+## Setup Instructions
 
-To test the proper functioning of the API , send POST  requests to<br />
+### Backend
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
 
- http://127.0.0.1:8000/generate_summary<br />
-
- with the following body format:<br />
-
-{<br />
-<br />
-
-"level":"folder",<br />
-
-"repo_link":"  repo//link//in//github//that //you//want//to//summarize"<br />
-
-}
-
+cd frontend
+npm install
+npm start
